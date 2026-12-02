@@ -101,7 +101,7 @@ header h1 span{color:var(--accent);}
 .mic-btn:hover{border-color:var(--red);}
 .content-area{flex:1;overflow:auto;display:flex;flex-direction:column;overflow-x:hidden;}
 .content-area.hidden{display:none;}
-.task-table{width:100%;border-collapse:collapse;min-width:740px;}
+.task-table{width:100%;border-collapse:collapse;min-width:830px;}
 .task-table thead th{position:sticky;top:0;z-index:10;padding:9px 12px;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;border-bottom:2px solid var(--border);border-right:1.5px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none;background:var(--surface);}
 .task-table thead th:last-child{border-right:none;}
 .task-table thead th:hover{background:var(--surface2);}
@@ -383,17 +383,22 @@ header h1 span{color:var(--accent);}
 
 /* ═══════════════════════════════ TODAY ITEMS — PRIORITY & EDIT ═══════════════════════════════ */
 .today-card.pri-high{background:rgba(232,67,67,.13);border-color:rgba(232,67,67,.45);}
-.today-card.pri-medium{background:rgba(240,190,48,.10);border-color:rgba(240,190,48,.45);}
+.today-card.pri-medium{background:rgba(240,120,48,.10);border-color:rgba(240,120,48,.45);}
 .today-card.pri-low{background:rgba(39,201,126,.10);border-color:rgba(39,201,126,.45);}
 body.light .today-card.pri-high{background:rgba(220,38,38,.09);}
-body.light .today-card.pri-medium{background:rgba(180,83,9,.08);}
+body.light .today-card.pri-medium{background:rgba(194,65,12,.08);}
 body.light .today-card.pri-low{background:rgba(22,163,74,.08);}
 .today-card.done-today.pri-high,.today-card.done-today.pri-medium,.today-card.done-today.pri-low{opacity:.4;}
 .pri-pill{font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:8px;cursor:pointer;border:1px solid;white-space:nowrap;flex-shrink:0;transition:all .15s;}
 .pri-pill.high{background:rgba(232,67,67,.15);border-color:rgba(232,67,67,.5);color:var(--red);}
-.pri-pill.medium{background:rgba(240,190,48,.15);border-color:rgba(240,190,48,.5);color:var(--yellow);}
+.pri-pill.medium{background:rgba(240,120,48,.15);border-color:rgba(240,120,48,.5);color:var(--orange);}
 .pri-pill.low{background:rgba(39,201,126,.15);border-color:rgba(39,201,126,.5);color:var(--green);}
 .pri-pill.none{background:var(--surface3);border-color:var(--border);color:var(--muted);}
+.pri-pill{display:inline-block;}
+.pri-txt.high{color:var(--red);font-weight:700;}.pri-txt.medium{color:var(--orange);font-weight:700;}.pri-txt.low{color:var(--green);font-weight:700;}.pri-txt.none{color:var(--muted);}
+.th-pri{color:var(--red);}
+select.pri-sel.high{color:var(--red);font-weight:700;}select.pri-sel.medium{color:var(--orange);font-weight:700;}select.pri-sel.low{color:var(--green);font-weight:700;}
+select.pri-sel option{color:var(--text);font-weight:400;}
 .tc-drag-handle{font-size:11px;color:var(--border);cursor:grab;flex-shrink:0;padding-right:2px;user-select:none;}
 .tc-drag-handle:active{cursor:grabbing;}
 .tc-edit-btn{cursor:pointer;color:var(--muted);font-size:13px;padding:1px 3px;border-radius:4px;flex-shrink:0;transition:color .15s;}
@@ -462,6 +467,15 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
 .mob-task-card.sub-card{margin-left:18px;border-left:3px solid var(--accent);}
 .mob-tc-btn.sub-btn{color:var(--accent);border-color:var(--accent);}
 .app-ver{font-size:10px;color:var(--muted);text-align:center;padding-top:2px;}
+.task-table thead th{padding:9px 8px;}
+.task-table td{padding:8px 8px;}
+.td-act .row-btn{width:26px;height:26px;font-size:13px;}
+@media(max-width:768px){
+  .add-today-row{flex-wrap:wrap;}
+  .add-today-input{flex:1 1 100%;min-width:0;}
+  .add-today-row .add-today-select{flex:1 1 0;min-width:0;}
+  .today-card .tc-meta{flex-wrap:wrap;justify-content:flex-end;min-width:0;}
+}
 
 /* ═══════════════════════════════ MOBILE ═══════════════════════════════ */
 .mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surface)!important;border-top:2px solid var(--border);z-index:200;padding:4px 0 env(safe-area-inset-bottom,4px);box-shadow:0 -4px 20px rgba(0,0,0,.5);}
@@ -571,7 +585,7 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
       <div class="sb-btn" onclick="openManageMembers()">⚙️ <span>Manage Members</span></div>
       <div class="sb-btn" onclick="openModal('sync-modal')" style="color:var(--accent);border-color:var(--accent)">☁️ <span>Cloud Sync</span></div>
       <div class="sb-btn" onclick="openModal('export-modal')" style="color:var(--green);border-color:var(--green)">📦 <span>Export / Import</span></div>
-      <div class="app-ver" id="app-ver">v6.0 · 02 Dec 2026</div>
+      <div class="app-ver" id="app-ver">v6.1 · 02 Dec 2026</div>
     </div>
   </div>
   <div class="centre">
@@ -601,6 +615,7 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
         <div class="add-today-row">
           <input class="add-today-input" id="qt-input" placeholder="Add item for today… (Enter)" onkeydown="if(event.key==='Enter')quickAddToday()"/>
           <select class="add-today-select" id="qt-member"></select>
+          <select class="add-today-select" id="qt-priority" title="Priority"><option value="none">No Priority</option><option value="high">🔴 High</option><option value="medium">🟠 Medium</option><option value="low">🟢 Low</option></select>
           <button class="btn-add-today" onclick="quickAddToday()">Add</button>
         </div>
       </div>
@@ -615,6 +630,7 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
       <table class="task-table" id="task-table" style="display:none">
         <thead><tr>
           <th class="th-kw" onclick="sortBy('keyword')">🏷 Keyword ▾</th>
+          <th class="th-pri" onclick="sortBy('priority')">🚩 Priority ▾</th>
           <th class="th-sub" onclick="sortBy('subject')">📧 Task / Subject ▾</th>
           <th class="th-own" onclick="sortBy('member')">👤 Owner ▾</th>
           <th class="th-due" onclick="sortBy('due')">📅 Due Date ▾</th>
@@ -835,6 +851,9 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
         </select>
       </div>
     </div>
+    <div class="m-grid" style="margin-top:10px">
+      <div class="field"><label>🚩 Priority</label><select id="f-priority"><option value="none">No Priority</option><option value="high">🔴 High</option><option value="medium">🟠 Medium</option><option value="low">🟢 Low</option></select></div>
+    </div>
     <div style="margin-top:10px">
       <div class="field"><label style="display:flex;align-items:center;gap:7px;cursor:pointer;border-radius:6px;padding:6px 10px;"><input type="checkbox" id="f-pin-today" style="width:auto;padding:0;border:none;background:none;accent-color:var(--accent)"/> Pin to Today's Dashboard</label></div>
     </div>
@@ -1040,6 +1059,14 @@ const parentOf=t=>isSub(t)?getTask(t.parentId):null;
 const subsOf=id=>state.tasks.filter(t=>t.parentId!=null&&String(t.parentId)===String(id));
 function subProgress(t){const s=subsOf(t.id);return{total:s.length,done:s.filter(x=>x.completed).length};}
 const collapsedSubs={};
+// ── Priority (tasks, sub-tasks and Today items share the same three levels) ──
+const PRI_LABEL={high:'High',medium:'Medium',low:'Low',none:'—'};
+const PRI_ORDER={high:0,medium:1,low:2,none:3};
+const priOf=x=>PRI_ORDER[x&&x.priority]!==undefined?x.priority:'none';
+const PRI_OPTIONS='<option value="none">No Priority</option><option value="high">🔴 High</option><option value="medium">🟠 Medium</option><option value="low">🟢 Low</option>';
+function taskPriPill(task){const p=priOf(task);return `<span class="pri-pill ${p}" onclick="event.stopPropagation();cycleTaskPriority(${task.id})" title="Priority — click to change">${p==='none'?'Set':PRI_LABEL[p]}</span>`;}
+function cycleTaskPriority(id){const t=getTask(id);if(!t)return;const c=['none','high','medium','low'];t.priority=c[(c.indexOf(priOf(t))+1)%c.length];save();renderAll();if(selectedTaskId)renderViewPane();}
+function tintPriSelect(sel){sel.classList.add('pri-sel');const f=()=>{sel.classList.remove('high','medium','low');if(sel.value!=='none')sel.classList.add(sel.value);};sel.addEventListener('change',f);f();return f;}
 function toggleSubs(id){collapsedSubs[id]=!collapsedSubs[id];renderTaskTable();}
 function today(){const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function daysSince(s){if(!s)return 0;return Math.floor((new Date()-new Date(s))/(86400000));}
@@ -1163,11 +1190,11 @@ function renderToday(){
   document.getElementById('today-date').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
   document.getElementById('today-year').textContent=d.getFullYear();
   const todayItems=state.todayItems;
-  const pinned=state.tasks.filter(t=>t.pinnedToday&&!t.completed);
+  const pinned=state.tasks.filter(t=>t.pinnedToday&&!t.completed).sort((a,b)=>PRI_ORDER[priOf(a)]-PRI_ORDER[priOf(b)]);
   const total=todayItems.length+pinned.length,done=todayItems.filter(i=>i.done).length;
   document.getElementById('prog-fill').style.width=(total>0?Math.round(done/total*100):0)+'%';
   document.getElementById('prog-lbl').textContent=`${done}/${total}`;
-  populateSelect('qt-member');
+  populateSelect('qt-member');syncPriSelects();
   // Pinned tasks
   const pinSec=document.getElementById('t-pin-sec'),pinList=document.getElementById('t-pin-list');
   pinList.innerHTML='';pinSec.style.display=pinned.length?'':'none';
@@ -1177,7 +1204,7 @@ function renderToday(){
   const priOrder={high:0,medium:1,low:2,none:3};
   const sorted=[...todayItems].sort((a,b)=>{
     if(a.done!==b.done)return a.done?1:-1;
-    return (priOrder[a.priority||'none']??3)-(priOrder[b.priority||'none']??3);
+    return PRI_ORDER[priOf(a)]-PRI_ORDER[priOf(b)];
   });
   const qSec=document.getElementById('t-q-sec'),qList=document.getElementById('t-q-list');
   qList.innerHTML='';qSec.style.display=todayItems.length?'':'none';
@@ -1189,14 +1216,15 @@ function renderToday(){
 
 function makePinnedCard(t){
   const m=getMember(t.memberId);
-  const card=document.createElement('div');card.className='today-card';
-  card.onclick=e=>{if(e.target.closest('.tc-check,.tc-del,.tc-edit-btn'))return;openViewPane(t.id);};
+  const card=document.createElement('div');card.className='today-card'+(priOf(t)!=='none'?' pri-'+priOf(t):'');
+  card.onclick=e=>{if(e.target.closest('.tc-check,.tc-del,.tc-edit-btn,.pri-pill'))return;openViewPane(t.id);};
   const chk=document.createElement('div');chk.className='tc-check'+(t.completed?' done':'');
   chk.onclick=e=>{e.stopPropagation();toggleComplete(t.id);};
   const txt=document.createElement('div');txt.className='tc-text';txt.textContent=t.subject;
   const meta=document.createElement('div');meta.className='tc-meta';
   if(m){const s=document.createElement('span');s.className='tc-tag';s.style.color=m.color;s.textContent=m.name;meta.appendChild(s);}
   if(getEffDue(t)){const s=document.createElement('span');s.className='tc-tag';s.textContent=`Due ${fmt(getEffDue(t))}`;meta.appendChild(s);}
+  {const w=document.createElement('span');w.innerHTML=taskPriPill(t);meta.appendChild(w.firstChild);}
   const pp=parentOf(t);if(pp){const s=document.createElement('span');s.className='tc-tag';s.textContent='↳ '+pp.subject;s.title='Sub-task of: '+pp.subject;s.style.cssText='max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';meta.appendChild(s);}
   const pin=document.createElement('span');pin.style.cssText='cursor:pointer;font-size:12px;color:var(--muted)';pin.textContent='📌';
   pin.onclick=e=>{e.stopPropagation();unpinTask(t.id);};meta.appendChild(pin);
@@ -1243,7 +1271,7 @@ function buildTodayItemCard(item){
   if(m){const s=document.createElement('span');s.className='tc-tag';s.style.color=m.color;s.textContent=m.name;meta.appendChild(s);}
 
   // ── Priority pill AFTER member ──
-  const priLabels={none:'Priority',high:'🔴 High',medium:'🟡 Medium',low:'🟢 Low'};
+  const priLabels={none:'Priority',high:'🔴 High',medium:'🟠 Medium',low:'🟢 Low'};
   const priPill=document.createElement('span');
   priPill.className=`pri-pill ${pri}`;
   priPill.textContent=priLabels[pri]||'Priority';
@@ -1268,7 +1296,7 @@ function cycleTodayPriority(id, pill, card){
   const next=cycle[(cur+1)%cycle.length];
   item.priority=next;
   // Update pill and card colour immediately (no re-render yet)
-  const priLabels={none:'Priority',high:'🔴 High',medium:'🟡 Medium',low:'🟢 Low'};
+  const priLabels={none:'Priority',high:'🔴 High',medium:'🟠 Medium',low:'🟢 Low'};
   pill.className=`pri-pill ${next}`;
   pill.textContent=priLabels[next];
   card.classList.remove('pri-high','pri-medium','pri-low');
@@ -1297,7 +1325,7 @@ function openTodayItemEdit(id,card){
   memSel.innerHTML='<option value="">— Member —</option>';
   state.members.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;if(m.id===item.memberId)o.selected=true;memSel.appendChild(o);});
   const priSel=document.createElement('select');priSel.className='tc-edit-select';
-  priSel.innerHTML='<option value="none">No Priority</option><option value="high">🔴 High</option><option value="medium">🟡 Medium</option><option value="low">🟢 Low</option>';
+  priSel.innerHTML='<option value="none">No Priority</option><option value="high">🔴 High</option><option value="medium">🟠 Medium</option><option value="low">🟢 Low</option>';
   priSel.value=item.priority||'none';
   const saveBtn=document.createElement('button');saveBtn.className='tc-save-btn';saveBtn.textContent='✓ Save';
   saveBtn.onclick=()=>saveTodayItemEdit(id,inp,memSel,priSel,card);
@@ -1331,8 +1359,9 @@ function handleTodayDrop(e,targetId){
 function quickAddToday(){
   const inp=document.getElementById('qt-input'),text=inp.value.trim();if(!text)return;
   const memberId=parseInt(document.getElementById('qt-member').value)||null;
-  state.todayItems.push({id:state.nextTodayId++,text,memberId,done:false,priority:'none'});
-  inp.value='';save();renderAll();
+  const pSel=document.getElementById('qt-priority');
+  state.todayItems.push({id:state.nextTodayId++,text,memberId,done:false,priority:pSel.value||'none'});
+  inp.value='';pSel.value='none';syncPriSelects();save();renderAll();
 }
 function toggleTodayItem(id){const i=state.todayItems.find(i=>i.id===id);if(i){i.done=!i.done;save();renderAll();}}
 function deleteTodayItem(id){state.todayItems=state.todayItems.filter(i=>i.id!==id);save();renderAll();}
@@ -1354,6 +1383,7 @@ function renderTaskTable(){
     let va,vb;
     if(sortCol==='keyword'){va=(a.keyword||'').toLowerCase();vb=(b.keyword||'').toLowerCase();}
     else if(sortCol==='subject'){va=(a.subject||'').toLowerCase();vb=(b.subject||'').toLowerCase();}
+    else if(sortCol==='priority'){va=PRI_ORDER[priOf(a)];vb=PRI_ORDER[priOf(b)];}
     else if(sortCol==='member'){va=(getMember(a.memberId)?.name||'').toLowerCase();vb=(getMember(b.memberId)?.name||'').toLowerCase();}
     else if(sortCol==='due'){va=getEffDue(a)||'9999';vb=getEffDue(b)||'9999';}
     else if(sortCol==='added'){va=a.added||'';vb=b.added||'';}
@@ -1398,7 +1428,7 @@ function renderTaskTable(){
   order.forEach(key=>{
     const collapsed=collapsedGroups[key]||false;
     const gRow=document.createElement('tr');gRow.className='group-row';
-    gRow.innerHTML=`<td colspan="7">${collapsed?'▶':'▼'} ${escHtml(key)} (${grouped[key].length})</td>`;
+    gRow.innerHTML=`<td colspan="8">${collapsed?'▶':'▼'} ${escHtml(key)} (${grouped[key].length})</td>`;
     gRow.onclick=()=>{collapsedGroups[key]=!collapsedGroups[key];renderTaskTable();};
     tbody.appendChild(gRow);
     if(!collapsed)arrange(grouped[key]).forEach(r=>tbody.appendChild(buildRow(r.t,r.nested)));
@@ -1427,6 +1457,7 @@ function buildRow(task,nested){
   let daysCls='fresh';if(days>=30)daysCls='ancient';else if(days>=14)daysCls='old';else if(days>=7)daysCls='mid';
   tr.innerHTML=`
     <td class="td-kw">${kw?`<span class="kw-tag" style="background:${kwc.bg};border-color:${kwc.border};color:${kwc.text}">${escHtml(kw)}</span>`:'<span style="color:var(--muted);font-size:10px">—</span>'}</td>
+    <td class="td-pri">${taskPriPill(task)}</td>
     <td class="td-sub" title="${escHtml(task.subject)}${sub&&par?' — sub-task of: '+escHtml(par.subject):''}">${sub?'<span class="sub-arrow">↳</span>':subChip(task)}<span class="type-dot" style="background:${task.type==='manual'?'var(--green)':'var(--accent)'}"></span>${escHtml(task.subject)}${task.pinnedToday&&!task.completed?' <span style="font-size:10px">📌</span>':''}${sub&&!nested&&par?`<div class="sub-of">Sub-task of: ${escHtml(par.subject)}</div>`:''}</td>
     <td>${m?`<span style="display:inline-flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:${m.color};display:inline-block"></span>${m.name}</span>`:'—'}</td>
     <td class="due-cell ${status}">${dueLabel(status,getEffDue(task))}${task.revisedDue&&task.due&&task.revisedDue!==task.due?`<br><span style="font-size:9px;color:var(--muted);text-decoration:line-through">${fmt(task.due)}</span>`:''}</td>
@@ -1451,7 +1482,7 @@ function buildMobCard(task,nested){
   let daysCls='fresh';if(days>=30)daysCls='ancient';else if(days>=14)daysCls='old';else if(days>=7)daysCls='mid';
   card.innerHTML=`
     <div class="mob-tc-top">${kw?`<span class="mob-tc-kw" style="background:${kwc.bg};border-color:${kwc.border};color:${kwc.text}">${escHtml(kw)}</span>`:''}<div class="mob-tc-subject${task.completed?' done':''}">${sub?'<span class="sub-arrow">↳</span>':''}${escHtml(task.subject)}${task.pinnedToday&&!task.completed?' 📌':''}${sub&&!nested&&par?`<div class="sub-of">Sub-task of: ${escHtml(par.subject)}</div>`:''}</div>${sub?'':subChip(task)}</div>
-    <div class="mob-tc-meta">${m?`<div style="display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:${m.color};display:inline-block"></span>${m.name}</div>`:''}<span class="due-cell ${status}">${dueLabel(status,getEffDue(task))}</span><span class="days-badge ${daysCls}">${days}d</span></div>
+    <div class="mob-tc-meta">${m?`<div style="display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:${m.color};display:inline-block"></span>${m.name}</div>`:''}<span class="due-cell ${status}">${dueLabel(status,getEffDue(task))}</span><span class="days-badge ${daysCls}">${days}d</span>${taskPriPill(task)}</div>
     <div class="mob-tc-actions">
       <button class="mob-tc-btn done-btn" onclick="event.stopPropagation();toggleComplete('${task.id}')">${task.completed?'↩ Reopen':'✓ Done'}</button>
       <button class="mob-tc-btn pin-btn" onclick="event.stopPropagation();togglePinToday('${task.id}')">📌 Pin</button>
@@ -1498,6 +1529,7 @@ function renderViewPane(){
   if(t.maildate||t.mailtime)html+=makeField('📅 Mail Date/Time',`${escHtml(t.maildate||'')} ${escHtml(t.mailtime||'')}`.trim());
   const memStr=m?`<span style="display:inline-flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:${m.color};display:inline-block"></span>${m.name}</span>`:'Unassigned';
   if(par)html+=makeField('↳ Sub-task of',`<span class="dash-link" onclick="openViewPane(${par.id})">${escHtml(par.subject)}</span>`);
+  html+=makeField('🚩 Priority',taskPriPill(t));
   html+=makeField('👤 Owner',memStr);
   if(getEffDue(t))html+=makeField('📅 Due',`<span class="due-cell ${status}">${dueLabel(status,getEffDue(t))}</span>${t.revisedDue&&t.due&&t.revisedDue!==t.due?`<br><span style="font-size:10px;color:var(--muted)">Original: ${fmt(t.due)}</span>`:''}`);
   html+=makeField('📆 Added',`${fmt(t.added)} <span class="days-badge ${daysCls}" style="margin-left:6px">${days}d old</span>`);
@@ -1520,6 +1552,7 @@ function buildSubtaskSection(t){
     const sj=document.createElement('div');sj.className='vp-sub-subject';sj.textContent=s.subject;
     const meta=document.createElement('div');meta.className='vp-sub-meta';
     const own=document.createElement('span');own.textContent=m?m.name:'Unassigned';if(m)own.style.color=m.color;meta.appendChild(own);
+    if(priOf(s)!=='none'){const pr=document.createElement('span');pr.className='pri-txt '+priOf(s);pr.textContent=PRI_LABEL[priOf(s)];meta.appendChild(pr);}
     if(getEffDue(s)||s.completed){const d=document.createElement('span');d.className='due-cell '+st;d.textContent=dueLabel(st,getEffDue(s));meta.appendChild(d);}
     main.appendChild(sj);main.appendChild(meta);
     row.appendChild(chk);row.appendChild(main);
@@ -1531,10 +1564,11 @@ function buildSubtaskSection(t){
   const inp=document.createElement('input');inp.type='text';inp.id='vp-sub-input';inp.placeholder='New sub-task… (Enter)';
   const sel=document.createElement('select');sel.id='vp-sub-member';
   const due=document.createElement('input');due.type='date';due.id='vp-sub-due';due.title='Due date';
+  const pri=document.createElement('select');pri.id='vp-sub-priority';pri.title='Priority';pri.innerHTML=PRI_OPTIONS;tintPriSelect(pri);
   const btn=document.createElement('button');btn.className='btn-primary';btn.textContent='Add';
   const go=()=>quickAddSubtask(t.id);
   inp.onkeydown=e=>{if(e.key==='Enter')go();};btn.onclick=go;
-  add.appendChild(inp);add.appendChild(sel);add.appendChild(due);add.appendChild(btn);
+  add.appendChild(inp);add.appendChild(sel);add.appendChild(pri);add.appendChild(due);add.appendChild(btn);
   val.appendChild(add);
   const more=document.createElement('div');more.className='vp-sub-more';more.textContent='＋ Add with full details (notes, e-mail, recurrence)…';more.onclick=()=>openAddSubtask(t.id);
   val.appendChild(more);
@@ -1555,7 +1589,7 @@ function quickAddSubtask(pid){
   const inp=document.getElementById('vp-sub-input'),subject=inp.value.trim();
   if(!subject){showToast('Type the sub-task first','warn');inp.focus();return;}
   const memberId=parseInt(document.getElementById('vp-sub-member').value)||null;
-  insertSubtask({subject,keyword:p.keyword||'',from:'',to:'',cc:'',maildate:'',mailtime:'',body:'',memberId,due:document.getElementById('vp-sub-due').value||'',revisedDue:'',type:'manual',pinnedToday:false,recur:'',parentId:p.id,id:state.nextTaskId++,added:today(),completed:false});
+  insertSubtask({subject,keyword:p.keyword||'',from:'',to:'',cc:'',maildate:'',mailtime:'',body:'',memberId,due:document.getElementById('vp-sub-due').value||'',revisedDue:'',type:'manual',pinnedToday:false,recur:'',priority:document.getElementById('vp-sub-priority').value||'none',parentId:p.id,id:state.nextTaskId++,added:today(),completed:false});
   delete collapsedSubs[p.id];
   save();renderAll();renderViewPane();
   const again=document.getElementById('vp-sub-input');if(again)again.focus();
@@ -1639,6 +1673,8 @@ function setTaskType(t){
   document.getElementById('subject-lbl').textContent=t==='email'?'📧 Subject':'Subject / Title';
   document.getElementById('paste-box-wrap').style.display=t==='email'?'':'none';
 }
+let _priTints=null;
+function syncPriSelects(){if(!_priTints)_priTints=['f-priority','qt-priority'].map(id=>{const e=document.getElementById(id);return e?tintPriSelect(e):()=>{};});_priTints.forEach(f=>f());}
 function populateParentSelect(selectedParentId,selfId){
   const sel=document.getElementById('f-parent'),note=document.getElementById('f-parent-note');if(!sel)return;
   sel.innerHTML='<option value="">— None (this is a main task) —</option>';sel.disabled=false;note.style.display='none';
@@ -1659,6 +1695,7 @@ function openAddModal(){
   editingTaskId=null;document.getElementById('modal-title').textContent='Add Task';
   ['f-subject','f-keyword','f-from','f-to','f-cc','f-maildate','f-mailtime','f-body','f-due','f-revised-due','paste-box'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('f-recur').value='';document.getElementById('f-pin-today').checked=false;
+  document.getElementById('f-priority').value='none';syncPriSelects();
   populateSelect('f-member');populateParentSelect(null,null);setTaskType('manual');openModal('add-modal');
 }
 function openAddSubtask(pid){
@@ -1680,6 +1717,7 @@ function openEditModal(id){
   document.getElementById('f-mailtime').value=t.mailtime||'';document.getElementById('f-body').value=t.body||'';
   document.getElementById('f-due').value=t.due||'';document.getElementById('f-revised-due').value=t.revisedDue||'';
   document.getElementById('f-recur').value=t.recur||'';document.getElementById('f-pin-today').checked=!!t.pinnedToday;
+  document.getElementById('f-priority').value=priOf(t);syncPriSelects();
   populateSelect('f-member',t.memberId);populateParentSelect(t.parentId,t.id);setTaskType(t.type||'manual');
   document.getElementById('paste-box').value='';openModal('add-modal');
 }
@@ -1687,7 +1725,7 @@ function saveTask(){
   const subject=document.getElementById('f-subject').value.trim();if(!subject){showToast('Subject is required','warn');return;}
   const memberId=parseInt(document.getElementById('f-member').value)||null;
   const parentId=parseInt(document.getElementById('f-parent').value)||null;
-  const taskData={subject,keyword:document.getElementById('f-keyword').value.trim(),from:document.getElementById('f-from').value.trim(),to:document.getElementById('f-to').value.trim(),cc:document.getElementById('f-cc').value.trim(),maildate:document.getElementById('f-maildate').value.trim(),mailtime:document.getElementById('f-mailtime').value.trim(),body:document.getElementById('f-body').value.trim(),memberId,due:document.getElementById('f-due').value||'',revisedDue:document.getElementById('f-revised-due').value||'',type:taskType,pinnedToday:document.getElementById('f-pin-today').checked,recur:document.getElementById('f-recur').value||''};
+  const taskData={subject,keyword:document.getElementById('f-keyword').value.trim(),from:document.getElementById('f-from').value.trim(),to:document.getElementById('f-to').value.trim(),cc:document.getElementById('f-cc').value.trim(),maildate:document.getElementById('f-maildate').value.trim(),mailtime:document.getElementById('f-mailtime').value.trim(),body:document.getElementById('f-body').value.trim(),memberId,due:document.getElementById('f-due').value||'',revisedDue:document.getElementById('f-revised-due').value||'',type:taskType,pinnedToday:document.getElementById('f-pin-today').checked,recur:document.getElementById('f-recur').value||'',priority:document.getElementById('f-priority').value||'none'};
   const wasEdit=editingTaskId!==null;
   if(wasEdit){
     const idx=state.tasks.findIndex(t=>t.id===editingTaskId);
