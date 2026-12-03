@@ -114,7 +114,7 @@ header h1 span{color:var(--accent);}
 .task-table td:last-child{border-right:none;}
 .td-kw{font-weight:600;font-size:11px;}
 .kw-tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:10.5px;font-weight:600;border:1px solid;}
-.td-sub{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;}
+.td-sub{min-width:160px;max-width:420px;white-space:normal;overflow-wrap:anywhere;line-height:1.4;font-weight:500;}
 .td-act{white-space:nowrap;}
 .row-btn{background:var(--surface2);border:1.5px solid var(--border);border-radius:6px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .15s;margin:0 2px;}
 .row-btn:hover{transform:scale(1.1);}
@@ -439,7 +439,7 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
 .task-table tbody tr.sub-row td.td-sub{padding-left:26px;font-weight:400;}
 .task-table tbody tr.sub-row td.td-kw{border-left:3px solid var(--accent);}
 .sub-arrow{color:var(--accent);font-weight:700;margin-right:5px;}
-.sub-of{font-size:10px;color:var(--muted);font-weight:400;margin-top:1px;overflow:hidden;text-overflow:ellipsis;}
+.sub-of{font-size:10px;color:var(--muted);font-weight:400;margin-top:1px;}
 .sub-chip{display:inline-block;padding:1px 6px;margin-right:6px;border-radius:9px;font-size:10px;font-weight:700;border:1px solid var(--border);background:var(--surface3);color:var(--text);cursor:pointer;user-select:none;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .sub-chip:hover{border-color:var(--accent);color:var(--accent);}
 .sub-chip.all-done{border-color:var(--green);color:var(--green);background:rgba(39,201,126,.1);}
@@ -585,7 +585,7 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
       <div class="sb-btn" onclick="openManageMembers()">⚙️ <span>Manage Members</span></div>
       <div class="sb-btn" onclick="openModal('sync-modal')" style="color:var(--accent);border-color:var(--accent)">☁️ <span>Cloud Sync</span></div>
       <div class="sb-btn" onclick="openModal('export-modal')" style="color:var(--green);border-color:var(--green)">📦 <span>Export / Import</span></div>
-      <div class="app-ver" id="app-ver">v6.1 · 02 Dec 2026</div>
+      <div class="app-ver" id="app-ver">v6.2 · 03 Dec 2026</div>
     </div>
   </div>
   <div class="centre">
