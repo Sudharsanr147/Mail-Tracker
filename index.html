@@ -466,6 +466,30 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
 .vp-sub-more:hover{text-decoration:underline;}
 .mob-task-card.sub-card{margin-left:18px;border-left:3px solid var(--accent);}
 .mob-tc-btn.sub-btn{color:var(--accent);border-color:var(--accent);}
+.cl-chip{display:inline-block;padding:0 6px;margin-left:4px;border-radius:9px;font-size:10px;font-weight:700;border:1px solid var(--border);background:var(--surface3);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:1px;}
+.cl-chip.all-done{border-color:var(--green);color:var(--green);background:rgba(39,201,126,.1);}
+.cl-box{width:16px;height:16px;flex-shrink:0;margin-top:2px;border:1.5px solid var(--muted);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;line-height:1;color:#fff;}
+.cl-box.done{background:var(--green);border-color:var(--green);}
+.vp-cl-row:hover .cl-box{border-color:var(--accent);}
+.cl-del{flex-shrink:0;font-size:11px;color:var(--muted);padding:1px 5px;border-radius:4px;opacity:.55;}
+.cl-del:hover{opacity:1;color:var(--red);background:rgba(232,67,67,.12);}
+.cl-editor{border:1.5px solid var(--border);border-radius:0 0 6px 6px;background:var(--surface2);padding:8px;display:flex;flex-direction:column;gap:6px;}
+.cl-ed-row{display:flex;flex-direction:column;gap:4px;padding-bottom:7px;border-bottom:1px dashed var(--border);}
+.cl-ed-top{display:flex;align-items:center;gap:6px;}
+.cl-ed-meta{display:flex;gap:5px;padding-left:22px;}
+.cl-ed-meta>*{flex:1 1 0;min-width:0;}
+.m-grid .field{min-width:0;}
+.cl-editor{min-width:0;}
+@media(max-width:768px){.cl-ed-meta{flex-wrap:wrap;}.cl-ed-meta select{flex:1 1 40%;}.cl-ed-meta input[type=date]{flex:1 1 100%;}}
+.cl-ed-row input[type=checkbox]{width:16px;height:16px;flex-shrink:0;accent-color:var(--green);cursor:pointer;padding:0;}
+.field .cl-editor input[type=text],.field .cl-editor input[type=date],.field .cl-editor select{border-radius:6px;padding:5px 7px;font-size:12px;background:var(--surface);min-width:0;}
+.cl-ed-row .cl-ed-text{flex:1;min-width:0;}
+.cl-ed-row.done .cl-ed-text{text-decoration:line-through;color:var(--muted);}
+.cl-ed-del{flex-shrink:0;background:none;border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;font-size:11px;padding:5px 8px;}
+.cl-ed-del:hover{color:var(--red);border-color:var(--red);}
+.cl-ed-add{display:flex;gap:5px;}
+.cl-ed-add input{flex:1;}
+.cl-ed-add .btn-cancel{padding:5px 12px;font-size:12px;}
 .app-ver{font-size:10px;color:var(--muted);text-align:center;padding-top:2px;}
 .task-table thead th{padding:9px 8px;}
 .task-table td{padding:8px 8px;}
@@ -585,7 +609,7 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
       <div class="sb-btn" onclick="openManageMembers()">⚙️ <span>Manage Members</span></div>
       <div class="sb-btn" onclick="openModal('sync-modal')" style="color:var(--accent);border-color:var(--accent)">☁️ <span>Cloud Sync</span></div>
       <div class="sb-btn" onclick="openModal('export-modal')" style="color:var(--green);border-color:var(--green)">📦 <span>Export / Import</span></div>
-      <div class="app-ver" id="app-ver">v6.2 · 03 Dec 2026</div>
+      <div class="app-ver" id="app-ver">v6.3 · 03 Dec 2026</div>
     </div>
   </div>
   <div class="centre">
@@ -833,6 +857,9 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
       <div class="field"><label>🕐 Mail Time (HH:MM)</label><input type="text" id="f-mailtime" placeholder="09:30" maxlength="5"/></div>
     </div>
     <div class="m-grid full" style="margin-bottom:10px">
+      <div class="field"><label>☑ Checklist <span id="f-cl-count" style="font-weight:500;text-transform:none;color:var(--muted)"></span></label><div class="cl-editor" id="f-checklist"></div></div>
+    </div>
+    <div class="m-grid full" style="margin-bottom:10px">
       <div class="field"><label>Body / Notes</label><textarea id="f-body" rows="3" placeholder="Notes…"></textarea></div>
     </div>
     <div class="m-grid">
@@ -1066,6 +1093,99 @@ const priOf=x=>PRI_ORDER[x&&x.priority]!==undefined?x.priority:'none';
 const PRI_OPTIONS='<option value="none">No Priority</option><option value="high">🔴 High</option><option value="medium">🟠 Medium</option><option value="low">🟢 Low</option>';
 function taskPriPill(task){const p=priOf(task);return `<span class="pri-pill ${p}" onclick="event.stopPropagation();cycleTaskPriority(${task.id})" title="Priority — click to change">${p==='none'?'Set':PRI_LABEL[p]}</span>`;}
 function cycleTaskPriority(id){const t=getTask(id);if(!t)return;const c=['none','high','medium','low'];t.priority=c[(c.indexOf(priOf(t))+1)%c.length];save();renderAll();if(selectedTaskId)renderViewPane();}
+// ── Checklist: points inside a task or sub-task, each with tick, owner, priority and due date ──
+const clOf=t=>Array.isArray(t&&t.checklist)?t.checklist:[];
+function clProgress(t){const c=clOf(t);return{total:c.length,done:c.filter(x=>x.done).length};}
+function clChip(t){const p=clProgress(t);if(!p.total)return'';return ` <span class="cl-chip${p.done===p.total?' all-done':''}" title="Checklist: ${p.done} of ${p.total} done">☑ ${p.done}/${p.total}</span>`;}
+const clNextId=list=>list.reduce((m,x)=>Math.max(m,Number(x.id)||0),0)+1;
+const clDueStatus=c=>getDueStatus({completed:!!c.done,due:c.due||'',revisedDue:''});
+function ownerOptions(sel,selectedId){
+  sel.innerHTML='<option value="">— Owner —</option>';
+  state.members.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;if(String(m.id)===String(selectedId))o.selected=true;sel.appendChild(o);});
+}
+function afterChecklistChange(){save();renderAll();if(selectedTaskId)renderViewPane();}
+function toggleChecklistItem(tid,cid){const t=getTask(tid);if(!t)return;const c=clOf(t).find(x=>String(x.id)===String(cid));if(!c)return;c.done=!c.done;afterChecklistChange();}
+function deleteChecklistItem(tid,cid){const t=getTask(tid);if(!t)return;t.checklist=clOf(t).filter(x=>String(x.id)!==String(cid));if(!t.checklist.length)delete t.checklist;afterChecklistChange();}
+function quickAddChecklist(tid){
+  const t=getTask(tid);if(!t)return;
+  const inp=document.getElementById('vp-cl-input'),text=inp.value.trim();
+  if(!text){showToast('Type the checklist point first','warn');inp.focus();return;}
+  const list=clOf(t).slice();
+  list.push({id:clNextId(list),text,done:false,priority:document.getElementById('vp-cl-priority').value||'none',due:document.getElementById('vp-cl-due').value||'',memberId:parseInt(document.getElementById('vp-cl-member').value)||null});
+  t.checklist=list;afterChecklistChange();
+  const again=document.getElementById('vp-cl-input');if(again)again.focus();
+}
+function buildChecklistSection(t){
+  const list=clOf(t),dn=list.filter(c=>c.done).length;
+  const sec=document.createElement('div');sec.className='vp-field';
+  const lbl=document.createElement('div');lbl.className='vp-field-label';lbl.textContent='☑ Checklist'+(list.length?` — ${dn} of ${list.length} done`:'');
+  const val=document.createElement('div');val.className='vp-field-val vp-subs';
+  list.forEach(c=>{
+    const m=getMember(c.memberId);
+    const row=document.createElement('div');row.className='vp-sub-row vp-cl-row'+(c.done?' done':'');
+    const chk=document.createElement('div');chk.className='cl-box'+(c.done?' done':'');chk.title=c.done?'Untick':'Tick';chk.textContent=c.done?'✓':'';
+    const main=document.createElement('div');main.className='vp-sub-main';
+    const tx=document.createElement('div');tx.className='vp-sub-subject';tx.textContent=c.text;main.appendChild(tx);
+    const meta=document.createElement('div');meta.className='vp-sub-meta';
+    if(m){const o=document.createElement('span');o.textContent=m.name;o.style.color=m.color;meta.appendChild(o);}
+    if(c.priority&&c.priority!=='none'&&PRI_LABEL[c.priority]){const pr=document.createElement('span');pr.className='pri-txt '+c.priority;pr.textContent=PRI_LABEL[c.priority];meta.appendChild(pr);}
+    if(c.due){const st=clDueStatus(c);const d=document.createElement('span');d.className='due-cell '+st;d.textContent=c.done?fmt(c.due):dueLabel(st,c.due);meta.appendChild(d);}
+    if(meta.childNodes.length)main.appendChild(meta);
+    const del=document.createElement('div');del.className='cl-del';del.textContent='✕';del.title='Remove this point';
+    del.onclick=e=>{e.stopPropagation();deleteChecklistItem(t.id,c.id);};
+    row.onclick=()=>toggleChecklistItem(t.id,c.id);
+    row.appendChild(chk);row.appendChild(main);row.appendChild(del);val.appendChild(row);
+  });
+  const add=document.createElement('div');add.className='vp-sub-add';
+  const inp=document.createElement('input');inp.type='text';inp.id='vp-cl-input';inp.placeholder='New checklist point… (Enter)';
+  const sel=document.createElement('select');sel.id='vp-cl-member';sel.title='Owner';ownerOptions(sel,null);
+  const pri=document.createElement('select');pri.id='vp-cl-priority';pri.title='Priority';pri.innerHTML=PRI_OPTIONS;tintPriSelect(pri);
+  const due=document.createElement('input');due.type='date';due.id='vp-cl-due';due.title='Due date';
+  const btn=document.createElement('button');btn.className='btn-primary';btn.textContent='Add';
+  const go=()=>quickAddChecklist(t.id);
+  inp.onkeydown=e=>{if(e.key==='Enter')go();};btn.onclick=go;
+  add.appendChild(inp);add.appendChild(sel);add.appendChild(pri);add.appendChild(due);add.appendChild(btn);val.appendChild(add);
+  sec.appendChild(lbl);sec.appendChild(val);return sec;
+}
+// checklist editor inside the Add / Edit window
+let modalChecklist=[];
+function renderClEditor(){
+  const box=document.getElementById('f-checklist');if(!box)return;box.innerHTML='';
+  modalChecklist.forEach(c=>{
+    const row=document.createElement('div');row.className='cl-ed-row'+(c.done?' done':'');
+    const chk=document.createElement('input');chk.type='checkbox';chk.checked=!!c.done;chk.title='Done';
+    chk.onchange=()=>{c.done=chk.checked;row.classList.toggle('done',c.done);updateClCount();};
+    const txt=document.createElement('input');txt.type='text';txt.className='cl-ed-text';txt.value=c.text||'';txt.placeholder='Checklist point';
+    txt.oninput=()=>{c.text=txt.value;};
+    txt.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const n=document.getElementById('f-cl-new');if(n)n.focus();}};
+    const del=document.createElement('button');del.type='button';del.className='cl-ed-del';del.textContent='✕';del.title='Remove this point';
+    del.onclick=()=>{modalChecklist=modalChecklist.filter(x=>x!==c);renderClEditor();};
+    const own=document.createElement('select');own.title='Owner';ownerOptions(own,c.memberId);own.onchange=()=>{c.memberId=parseInt(own.value)||null;};
+    const pri=document.createElement('select');pri.title='Priority';pri.innerHTML=PRI_OPTIONS;pri.value=PRI_ORDER[c.priority]!==undefined?c.priority:'none';tintPriSelect(pri);pri.addEventListener('change',()=>{c.priority=pri.value;});
+    const due=document.createElement('input');due.type='date';due.title='Due date';due.value=c.due||'';due.onchange=()=>{c.due=due.value||'';};
+    const top=document.createElement('div');top.className='cl-ed-top';top.appendChild(chk);top.appendChild(txt);top.appendChild(del);
+    const meta=document.createElement('div');meta.className='cl-ed-meta';meta.appendChild(own);meta.appendChild(pri);meta.appendChild(due);
+    row.appendChild(top);row.appendChild(meta);
+    box.appendChild(row);
+  });
+  const add=document.createElement('div');add.className='cl-ed-add';
+  const inp=document.createElement('input');inp.type='text';inp.id='f-cl-new';inp.placeholder='＋ Add a checklist point… (Enter)';
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();addModalChecklistPoint();}};
+  const btn=document.createElement('button');btn.type='button';btn.className='btn-cancel';btn.textContent='Add';btn.onclick=addModalChecklistPoint;
+  add.appendChild(inp);add.appendChild(btn);box.appendChild(add);
+  updateClCount();
+}
+function updateClCount(){const el=document.getElementById('f-cl-count');if(el)el.textContent=modalChecklist.length?`(${modalChecklist.filter(c=>c.done).length}/${modalChecklist.length} done)`:'';}
+function addModalChecklistPoint(){
+  const inp=document.getElementById('f-cl-new'),text=inp.value.trim();if(!text){inp.focus();return;}
+  modalChecklist.push({id:clNextId(modalChecklist),text,done:false,priority:'none',due:'',memberId:null});
+  renderClEditor();document.getElementById('f-cl-new').focus();
+}
+function collectModalChecklist(){
+  const pending=document.getElementById('f-cl-new');   // a point typed but not yet added still counts
+  if(pending&&pending.value.trim())modalChecklist.push({id:clNextId(modalChecklist),text:pending.value.trim(),done:false,priority:'none',due:'',memberId:null});
+  return modalChecklist.map(c=>({id:c.id,text:(c.text||'').trim(),done:!!c.done,priority:c.priority||'none',due:c.due||'',memberId:c.memberId||null})).filter(c=>c.text);
+}
 function tintPriSelect(sel){sel.classList.add('pri-sel');const f=()=>{sel.classList.remove('high','medium','low');if(sel.value!=='none')sel.classList.add(sel.value);};sel.addEventListener('change',f);f();return f;}
 function toggleSubs(id){collapsedSubs[id]=!collapsedSubs[id];renderTaskTable();}
 function today(){const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
@@ -1378,7 +1498,7 @@ function renderTaskTable(){
   else if(currentFilter==='due-soon')base=base.filter(t=>!t.completed&&getDueStatus(t)==='due-soon');
   else if(currentFilter==='completed')base=base.filter(t=>t.completed);
   if(!showCompleted&&currentFilter!=='completed')base=base.filter(t=>!t.completed);
-  if(search)base=base.filter(t=>{const m=getMember(t.memberId);return (t.subject||'').toLowerCase().includes(search)||(m&&m.name.toLowerCase().includes(search))||(t.keyword||'').toLowerCase().includes(search)||(t.body||'').toLowerCase().includes(search);});
+  if(search)base=base.filter(t=>{const m=getMember(t.memberId);return (t.subject||'').toLowerCase().includes(search)||(m&&m.name.toLowerCase().includes(search))||(t.keyword||'').toLowerCase().includes(search)||(t.body||'').toLowerCase().includes(search)||clOf(t).some(c=>(c.text||'').toLowerCase().includes(search));});
   base.sort((a,b)=>{
     let va,vb;
     if(sortCol==='keyword'){va=(a.keyword||'').toLowerCase();vb=(b.keyword||'').toLowerCase();}
@@ -1458,7 +1578,7 @@ function buildRow(task,nested){
   tr.innerHTML=`
     <td class="td-kw">${kw?`<span class="kw-tag" style="background:${kwc.bg};border-color:${kwc.border};color:${kwc.text}">${escHtml(kw)}</span>`:'<span style="color:var(--muted);font-size:10px">—</span>'}</td>
     <td class="td-pri">${taskPriPill(task)}</td>
-    <td class="td-sub" title="${escHtml(task.subject)}${sub&&par?' — sub-task of: '+escHtml(par.subject):''}">${sub?'<span class="sub-arrow">↳</span>':subChip(task)}<span class="type-dot" style="background:${task.type==='manual'?'var(--green)':'var(--accent)'}"></span>${escHtml(task.subject)}${task.pinnedToday&&!task.completed?' <span style="font-size:10px">📌</span>':''}${sub&&!nested&&par?`<div class="sub-of">Sub-task of: ${escHtml(par.subject)}</div>`:''}</td>
+    <td class="td-sub" title="${escHtml(task.subject)}${sub&&par?' — sub-task of: '+escHtml(par.subject):''}">${sub?'<span class="sub-arrow">↳</span>':subChip(task)}<span class="type-dot" style="background:${task.type==='manual'?'var(--green)':'var(--accent)'}"></span>${escHtml(task.subject)}${task.pinnedToday&&!task.completed?' <span style="font-size:10px">📌</span>':''}${clChip(task)}${sub&&!nested&&par?`<div class="sub-of">Sub-task of: ${escHtml(par.subject)}</div>`:''}</td>
     <td>${m?`<span style="display:inline-flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:${m.color};display:inline-block"></span>${m.name}</span>`:'—'}</td>
     <td class="due-cell ${status}">${dueLabel(status,getEffDue(task))}${task.revisedDue&&task.due&&task.revisedDue!==task.due?`<br><span style="font-size:9px;color:var(--muted);text-decoration:line-through">${fmt(task.due)}</span>`:''}</td>
     <td style="color:var(--muted);font-size:11px">${fmt(task.added)}</td>
@@ -1481,7 +1601,7 @@ function buildMobCard(task,nested){
   card.onclick=()=>{const was=card.classList.contains('expanded');document.querySelectorAll('.mob-task-card.expanded').forEach(c=>c.classList.remove('expanded'));if(!was)card.classList.add('expanded');};
   let daysCls='fresh';if(days>=30)daysCls='ancient';else if(days>=14)daysCls='old';else if(days>=7)daysCls='mid';
   card.innerHTML=`
-    <div class="mob-tc-top">${kw?`<span class="mob-tc-kw" style="background:${kwc.bg};border-color:${kwc.border};color:${kwc.text}">${escHtml(kw)}</span>`:''}<div class="mob-tc-subject${task.completed?' done':''}">${sub?'<span class="sub-arrow">↳</span>':''}${escHtml(task.subject)}${task.pinnedToday&&!task.completed?' 📌':''}${sub&&!nested&&par?`<div class="sub-of">Sub-task of: ${escHtml(par.subject)}</div>`:''}</div>${sub?'':subChip(task)}</div>
+    <div class="mob-tc-top">${kw?`<span class="mob-tc-kw" style="background:${kwc.bg};border-color:${kwc.border};color:${kwc.text}">${escHtml(kw)}</span>`:''}<div class="mob-tc-subject${task.completed?' done':''}">${sub?'<span class="sub-arrow">↳</span>':''}${escHtml(task.subject)}${task.pinnedToday&&!task.completed?' 📌':''}${clChip(task)}${sub&&!nested&&par?`<div class="sub-of">Sub-task of: ${escHtml(par.subject)}</div>`:''}</div>${sub?'':subChip(task)}</div>
     <div class="mob-tc-meta">${m?`<div style="display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:${m.color};display:inline-block"></span>${m.name}</div>`:''}<span class="due-cell ${status}">${dueLabel(status,getEffDue(task))}</span><span class="days-badge ${daysCls}">${days}d</span>${taskPriPill(task)}</div>
     <div class="mob-tc-actions">
       <button class="mob-tc-btn done-btn" onclick="event.stopPropagation();toggleComplete('${task.id}')">${task.completed?'↩ Reopen':'✓ Done'}</button>
@@ -1513,7 +1633,9 @@ function closeViewPane(){
 function renderViewPane(){
   const t=state.tasks.find(t=>String(t.id)===String(selectedTaskId));if(!t){closeViewPane();return;}
   const m=getMember(t.memberId),status=getDueStatus(t),kw=t.keyword||'',kwc=kwColor(kw);
-  const content=document.getElementById('vp-content');content.innerHTML='';
+  const content=document.getElementById('vp-content');
+  {const ob=content.querySelector('.vp-body');_vpScroll=ob?ob.scrollTop:0;}
+  content.innerHTML='';
   if(kw){const banner=document.createElement('div');banner.className='vp-kw-banner';banner.style.cssText=`background:${kwc.bg};color:${kwc.text};border-bottom-color:${kwc.border}`;banner.textContent='🏷 '+kw;content.appendChild(banner);}
   const actions=document.createElement('div');actions.className='vp-actions';
   const _id=String(t.id);
@@ -1534,10 +1656,16 @@ function renderViewPane(){
   if(getEffDue(t))html+=makeField('📅 Due',`<span class="due-cell ${status}">${dueLabel(status,getEffDue(t))}</span>${t.revisedDue&&t.due&&t.revisedDue!==t.due?`<br><span style="font-size:10px;color:var(--muted)">Original: ${fmt(t.due)}</span>`:''}`);
   html+=makeField('📆 Added',`${fmt(t.added)} <span class="days-badge ${daysCls}" style="margin-left:6px">${days}d old</span>`);
   if(t.recur)html+=makeField('🔁 Recurring',t.recur+'<span class="recur-badge">↺ Auto</span>');
+  html+='<div id="vp-cl-slot"></div>';
   if(t.body)html+=`<div class="vp-field"><div class="vp-field-label">📝 Notes</div><div class="vp-field-val vp-email-body">${escHtml(t.body)}</div></div>`;
   body.innerHTML=html;content.appendChild(actions);content.appendChild(body);
+  body.querySelector('#vp-cl-slot').replaceWith(buildChecklistSection(t));
   if(!isSub(t))body.appendChild(buildSubtaskSection(t));
+  // keep the reader's place when the same task is redrawn (e.g. after ticking a point)
+  if(_vpLast===String(t.id))body.scrollTop=_vpScroll;
+  _vpLast=String(t.id);
 }
+let _vpLast=null,_vpScroll=0;
 function buildSubtaskSection(t){
   const subs=subsOf(t.id),dn=subs.filter(s=>s.completed).length;
   const sec=document.createElement('div');sec.className='vp-field';
@@ -1696,6 +1824,7 @@ function openAddModal(){
   ['f-subject','f-keyword','f-from','f-to','f-cc','f-maildate','f-mailtime','f-body','f-due','f-revised-due','paste-box'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('f-recur').value='';document.getElementById('f-pin-today').checked=false;
   document.getElementById('f-priority').value='none';syncPriSelects();
+  modalChecklist=[];renderClEditor();
   populateSelect('f-member');populateParentSelect(null,null);setTaskType('manual');openModal('add-modal');
 }
 function openAddSubtask(pid){
@@ -1718,6 +1847,7 @@ function openEditModal(id){
   document.getElementById('f-due').value=t.due||'';document.getElementById('f-revised-due').value=t.revisedDue||'';
   document.getElementById('f-recur').value=t.recur||'';document.getElementById('f-pin-today').checked=!!t.pinnedToday;
   document.getElementById('f-priority').value=priOf(t);syncPriSelects();
+  modalChecklist=clOf(t).map(c=>({...c}));renderClEditor();
   populateSelect('f-member',t.memberId);populateParentSelect(t.parentId,t.id);setTaskType(t.type||'manual');
   document.getElementById('paste-box').value='';openModal('add-modal');
 }
@@ -1725,18 +1855,20 @@ function saveTask(){
   const subject=document.getElementById('f-subject').value.trim();if(!subject){showToast('Subject is required','warn');return;}
   const memberId=parseInt(document.getElementById('f-member').value)||null;
   const parentId=parseInt(document.getElementById('f-parent').value)||null;
-  const taskData={subject,keyword:document.getElementById('f-keyword').value.trim(),from:document.getElementById('f-from').value.trim(),to:document.getElementById('f-to').value.trim(),cc:document.getElementById('f-cc').value.trim(),maildate:document.getElementById('f-maildate').value.trim(),mailtime:document.getElementById('f-mailtime').value.trim(),body:document.getElementById('f-body').value.trim(),memberId,due:document.getElementById('f-due').value||'',revisedDue:document.getElementById('f-revised-due').value||'',type:taskType,pinnedToday:document.getElementById('f-pin-today').checked,recur:document.getElementById('f-recur').value||'',priority:document.getElementById('f-priority').value||'none'};
+  const taskData={subject,keyword:document.getElementById('f-keyword').value.trim(),from:document.getElementById('f-from').value.trim(),to:document.getElementById('f-to').value.trim(),cc:document.getElementById('f-cc').value.trim(),maildate:document.getElementById('f-maildate').value.trim(),mailtime:document.getElementById('f-mailtime').value.trim(),body:document.getElementById('f-body').value.trim(),memberId,due:document.getElementById('f-due').value||'',revisedDue:document.getElementById('f-revised-due').value||'',type:taskType,pinnedToday:document.getElementById('f-pin-today').checked,recur:document.getElementById('f-recur').value||'',priority:document.getElementById('f-priority').value||'none',checklist:collectModalChecklist()};
   const wasEdit=editingTaskId!==null;
   if(wasEdit){
     const idx=state.tasks.findIndex(t=>t.id===editingTaskId);
     if(idx>=0){
       const cur={...state.tasks[idx],...taskData};
+      if(!cur.checklist.length)delete cur.checklist;
       if(parentId&&!subsOf(cur.id).length&&String(parentId)!==String(cur.id))cur.parentId=parentId;else delete cur.parentId;
       if(taskData.recur&&!cur.nextRecurDate)cur.nextRecurDate=computeNextRecur(taskData.due||taskData.revisedDue,taskData.recur);
       state.tasks[idx]=cur;
     }
   }else{
     const newTask={...taskData,id:state.nextTaskId++,added:today(),completed:false};
+    if(!newTask.checklist.length)delete newTask.checklist;
     if(newTask.recur&&(newTask.due||newTask.revisedDue))newTask.nextRecurDate=computeNextRecur(newTask.due||newTask.revisedDue,newTask.recur);
     if(parentId&&getTask(parentId)){newTask.parentId=parentId;delete collapsedSubs[parentId];insertSubtask(newTask);}
     else state.tasks.unshift(newTask);
@@ -1761,14 +1893,18 @@ function toggleComplete(id){
 function doToggleComplete(t){
   t.completed=!t.completed;
   if(t.completed&&t.recur&&t.nextRecurDate){
+    const freshCl=(x,cyc)=>clOf(x).map(c=>({...c,done:false,due:c.due?computeNextRecur(c.due,cyc):''}));
     const newTask={...t,id:state.nextTaskId++,added:today(),completed:false,due:t.nextRecurDate,revisedDue:'',nextRecurDate:computeNextRecur(t.nextRecurDate,t.recur)};
+    if(clOf(t).length)newTask.checklist=freshCl(t,t.recur);
     if(isSub(t))insertSubtask(newTask);
     else{
       state.tasks.unshift(newTask);
       // carry the sub-task breakdown into the next cycle: reopened, dates moved by one cycle
       subsOf(t.id).forEach(s=>{
         const d=getEffDue(s);
-        insertSubtask({...s,id:state.nextTaskId++,parentId:newTask.id,added:today(),completed:false,pinnedToday:false,due:d?computeNextRecur(d,t.recur):'',revisedDue:'',recur:'',nextRecurDate:''});
+        const ns={...s,id:state.nextTaskId++,parentId:newTask.id,added:today(),completed:false,pinnedToday:false,due:d?computeNextRecur(d,t.recur):'',revisedDue:'',recur:'',nextRecurDate:''};
+        if(clOf(s).length)ns.checklist=freshCl(s,t.recur);
+        insertSubtask(ns);
       });
     }
     showToast('Recurring task created for next cycle','info');
@@ -2294,6 +2430,7 @@ function normalizeState(){
   state.nextTodayId=Math.max(Number(state.nextTodayId)||1,maxId(state.todayItems)+1);
   // sub-task links: drop links to tasks that no longer exist, keep one level only
   const byId={};state.tasks.forEach(t=>{byId[t.id]=t;});
+  state.tasks.forEach(t=>{if(t.checklist!==undefined){t.checklist=toArr(t.checklist);if(!t.checklist.length)delete t.checklist;}});
   state.tasks.forEach(t=>{if(t.parentId!=null){const p=byId[t.parentId];if(!p||p.parentId!=null||p.id===t.id)delete t.parentId;}});
   // these belong in their own stores, not inside the tracker state
   ['notes','perf','mis','compliance','_updatedAt','exportedAt'].forEach(k=>{delete state[k];});
