@@ -490,6 +490,46 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
 .cl-ed-add{display:flex;gap:5px;}
 .cl-ed-add input{flex:1;}
 .cl-ed-add .btn-cancel{padding:5px 12px;font-size:12px;}
+/* ═══════════════════════════════ DISCUSSION POINTS ═══════════════════════════════ */
+.dp-wrap{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;}
+.dp-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;border-bottom:2px solid var(--border);background:var(--surface);}
+.dp-bar-title{font-family:'DM Serif Display',serif;font-size:16px;margin-right:auto;}
+.dp-bar-select{background:var(--surface2);border:1.5px solid var(--border);border-radius:7px;padding:5px 8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:12px;outline:none;max-width:170px;}
+.dp-board{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:16px;display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start;align-items:flex-start;}
+.dp-empty{width:100%;text-align:center;color:var(--muted);font-size:13px;padding:60px 20px;line-height:1.7;}
+.dp-note{--dp:var(--muted);--dp-bg:var(--surface3);position:relative;display:flex;flex-direction:column;min-width:220px;min-height:200px;max-width:100%;resize:both;overflow:hidden;background:var(--surface2);border:1.5px solid var(--border);border-top:5px solid var(--dp);border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.25);}
+.dp-note.pri-high{--dp:var(--red);--dp-bg:rgba(232,67,67,.14);}
+.dp-note.pri-medium{--dp:var(--orange);--dp-bg:rgba(240,120,48,.14);}
+.dp-note.pri-low{--dp:var(--green);--dp-bg:rgba(39,201,126,.13);}
+.dp-note.editing{border-color:var(--accent);border-top-color:var(--dp);}
+.dp-head{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 10px;background:var(--dp-bg);flex-shrink:0;}
+.dp-title{flex:1;min-width:0;background:transparent;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;color:var(--dp);padding:2px 0;}
+.dp-note.pri-none .dp-title{color:var(--text);}
+.dp-title::placeholder{color:var(--dp);opacity:.55;font-weight:600;}
+.dp-x{flex-shrink:0;background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;padding:3px 6px;border-radius:5px;opacity:.6;}
+.dp-x:hover{opacity:1;color:var(--red);background:rgba(232,67,67,.14);}
+.dp-meta{display:flex;gap:4px;padding:5px 6px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.dp-meta>*{flex:1 1 0;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:3px 4px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:11px;outline:none;}
+.dp-meta>*:focus{border-color:var(--accent);}
+.dp-meta input[type=date]{flex:1.3 1 0;}
+.dp-meta input[type=date].overdue{color:var(--red);border-color:var(--red);font-weight:700;}
+.dp-tools{display:none;align-items:center;gap:3px;flex-wrap:wrap;padding:4px 6px;border-bottom:1px solid var(--border);background:var(--surface3);flex-shrink:0;}
+.dp-note.editing .dp-tools{display:flex;}
+.dp-tools button{min-width:24px;height:24px;padding:0 6px;background:var(--surface);border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.dp-tools button:hover{border-color:var(--accent);color:var(--accent);}
+.dp-tools select{height:24px;background:var(--surface);border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:11px;font-family:'DM Sans',sans-serif;outline:none;}
+.dp-body{flex:1;min-height:0;overflow-y:auto;padding:9px 11px 16px;font-size:13px;line-height:1.55;outline:none;overflow-wrap:anywhere;color:var(--text);}
+.dp-body:empty::before{content:attr(data-placeholder);color:var(--muted);pointer-events:none;}
+.dp-body ul,.dp-body ol{padding-left:20px;margin:2px 0;}
+.dp-body input.dp-cb{width:14px;height:14px;margin:0 3px 0 0;vertical-align:-2px;accent-color:var(--green);cursor:pointer;}
+.dp-body font[size="2"]{font-size:11px;}.dp-body font[size="3"]{font-size:13px;}.dp-body font[size="5"]{font-size:18px;}.dp-body font[size="6"]{font-size:24px;}
+@media(max-width:768px){
+  .dp-bar{padding:8px 10px;}.dp-bar-title{flex:1 1 100%;margin:0;}.dp-bar .search-box{flex:1 1 100%;width:auto;}.dp-bar-select{flex:1 1 0;max-width:none;min-width:0;}
+  .dp-board{padding:10px;gap:10px;}
+  .dp-note{width:100%!important;height:auto!important;min-height:200px;resize:none;}
+  .dp-body{min-height:110px;overflow:visible;}
+  .dp-meta{flex-wrap:wrap;}.dp-meta select{flex:1 1 40%;}.dp-meta input[type=date]{flex:1 1 100%;}
+}
 .app-ver{font-size:10px;color:var(--muted);text-align:center;padding-top:2px;}
 .task-table thead th{padding:9px 8px;}
 .task-table td{padding:8px 8px;}
@@ -566,6 +606,7 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
   <div class="app-switcher">
     <button class="app-tab active" id="tab-tracker" onclick="switchModule('tracker')">📋 Tracker</button>
     <button class="app-tab" id="tab-notes" onclick="switchModule('notes')">📝 Notes</button>
+    <button class="app-tab" id="tab-discuss" onclick="switchModule('discuss')">💬 Discussion</button>
   </div>
   <h1 id="app-title">Work <span>Deliverables</span> Tracker</h1>
   <div class="header-stats" id="tracker-stats">
@@ -576,6 +617,11 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
   </div>
   <div class="header-stats" id="notes-stats" style="display:none">
     <div class="stat"><div class="stat-num sn-blue" id="stat-notes-total">0</div><div class="stat-label">Notes</div></div>
+  </div>
+  <div class="header-stats" id="discuss-stats" style="display:none">
+    <div class="stat"><div class="stat-num sn-blue" id="stat-dp-total">0</div><div class="stat-label">Notes</div></div>
+    <div class="stat"><div class="stat-num sn-red" id="stat-dp-high">0</div><div class="stat-label">High</div></div>
+    <div class="stat"><div class="stat-num sn-yellow" id="stat-dp-overdue">0</div><div class="stat-label">Overdue</div></div>
   </div>
   <div id="sync-bar" class="sync-bar" title="Sync status">
     <div class="sync-dot local" id="sync-dot"></div>
@@ -609,7 +655,7 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
       <div class="sb-btn" onclick="openManageMembers()">⚙️ <span>Manage Members</span></div>
       <div class="sb-btn" onclick="openModal('sync-modal')" style="color:var(--accent);border-color:var(--accent)">☁️ <span>Cloud Sync</span></div>
       <div class="sb-btn" onclick="openModal('export-modal')" style="color:var(--green);border-color:var(--green)">📦 <span>Export / Import</span></div>
-      <div class="app-ver" id="app-ver">v6.3 · 03 Dec 2026</div>
+      <div class="app-ver" id="app-ver">v7.0 · 04 Dec 2026</div>
     </div>
   </div>
   <div class="centre">
@@ -805,6 +851,24 @@ body.light .note-row-ap-no td{background:rgba(22,163,74,.06)!important;}
     </div>
     <div class="note-popup-meta" id="note-popup-meta"></div>
     <div class="note-popup-body" id="note-popup-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ DISCUSSION POINTS MODULE ═══════════════════════════════ -->
+<div class="module" id="module-discuss">
+  <div class="dp-wrap">
+    <div class="dp-bar">
+      <div class="dp-bar-title">💬 Discussion Points</div>
+      <input class="search-box" type="text" id="dp-search" placeholder="Search notes…" oninput="renderDiscuss()"/>
+      <select class="dp-bar-select" id="dp-filter-member" onchange="renderDiscuss()" title="Show notes for"></select>
+      <select class="dp-bar-select" id="dp-sort" onchange="renderDiscuss()" title="Order of notes">
+        <option value="manual">Order: As added</option>
+        <option value="priority">Order: Priority</option>
+        <option value="due">Order: Due date</option>
+      </select>
+      <button class="btn-primary" onclick="addDiscussNote()">＋ New Note</button>
+    </div>
+    <div class="dp-board" id="dp-board"></div>
   </div>
 </div>
 
@@ -1041,6 +1105,10 @@ let notesState = JSON.parse(localStorage.getItem('wdt-notes-v1')||'null') || {
 };
 if(!notesState.categories) notesState.categories=[];
 
+// Discussion Points board (sticky notes)
+let discussState = JSON.parse(localStorage.getItem('wdt-disc-v1')||'null') || {notes:[],nextId:1};
+if(!Array.isArray(discussState.notes))discussState.notes=[];
+
 // Data of the removed Perf / MIS / Compliance modules: kept as-is (no screens), so nothing is lost
 const legacyState={};
 [['perf','wdt-perf-v1'],['mis','wdt-mis-v1'],['compliance','wdt-comp-v1']].forEach(([k,key])=>{
@@ -1066,6 +1134,7 @@ let fbDb=null, fbSyncPath=null, fbListenRef=null, syncEnabled=false, isSyncing=f
 function _saveLocal(){
   localStorage.setItem('wdt-v5', JSON.stringify(state));
   localStorage.setItem('wdt-notes-v1', JSON.stringify(notesState));
+  localStorage.setItem('wdt-disc-v1', JSON.stringify(discussState));
   if(legacyState.perf)localStorage.setItem('wdt-perf-v1', JSON.stringify(legacyState.perf));
   if(legacyState.mis)localStorage.setItem('wdt-mis-v1', JSON.stringify(legacyState.mis));
   if(legacyState.compliance)localStorage.setItem('wdt-comp-v1', JSON.stringify(legacyState.compliance));
@@ -1224,20 +1293,170 @@ applyTheme();
 // MODULE SWITCHER
 // ══════════════════════════════════════════════════════════════
 function switchModule(mod){
+  if(currentModule==='discuss'&&mod!=='discuss')dpFlush();
   currentModule=mod;
-  ['tracker','notes'].forEach(m=>{
+  ['tracker','notes','discuss'].forEach(m=>{
     const mel=document.getElementById('module-'+m);
     const tel=document.getElementById('tab-'+m);
     if(mel)mel.classList.toggle('active',m===mod);
     if(tel)tel.classList.toggle('active',m===mod);
   });
-  const modStats={tracker:'tracker-stats',notes:'notes-stats'};
+  const modStats={tracker:'tracker-stats',notes:'notes-stats',discuss:'discuss-stats'};
   Object.values(modStats).forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
   const active=document.getElementById(modStats[mod]);if(active)active.style.display='flex';
-  const titles={tracker:'Work <span>Deliverables</span> Tracker',notes:'<span>Notes</span>'};
+  const titles={tracker:'Work <span>Deliverables</span> Tracker',notes:'<span>Notes</span>',discuss:'Discussion <span>Points</span>'};
   document.getElementById('app-title').innerHTML=titles[mod]||'';
-  document.getElementById('mob-menu-btn').onclick=mod==='tracker'?toggleMobSidebar:toggleMobNotesSidebar;
+  const mb=document.getElementById('mob-menu-btn');mb.onclick=mod==='tracker'?toggleMobSidebar:(mod==='notes'?toggleMobNotesSidebar:null);mb.style.visibility=mod==='discuss'?'hidden':'';
+  if(mod==='discuss')renderDiscuss();
   if(mod==='notes'){document.getElementById('notes-dashboard').style.display='flex';document.getElementById('note-editor').style.display='none';renderNotesCategorySidebar();renderNotesDashboard();}
+}
+
+// ══════════════════════════════════════════════════════════════
+// DISCUSSION POINTS — board of resizable sticky notes
+// ══════════════════════════════════════════════════════════════
+const DP_MIN_W=220,DP_MIN_H=200,DP_DEF=300;
+let _dpTimer=null,_dpDirty=false;
+function dpSaveSoon(n){if(n)n.updated=Date.now();_dpDirty=true;clearTimeout(_dpTimer);_dpTimer=setTimeout(dpFlush,700);renderDiscussStats();}
+function dpFlush(){clearTimeout(_dpTimer);if(_dpDirty){_dpDirty=false;save();}}
+const dpNote=id=>discussState.notes.find(n=>String(n.id)===String(id));
+const dpOverdue=n=>!!n.due&&n.due<today();
+// stored note text is HTML — strip anything that could run code before showing it
+function dpClean(html){
+  const t=document.createElement('template');t.innerHTML=html||'';
+  t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,form').forEach(e=>e.remove());
+  t.content.querySelectorAll('*').forEach(e=>{[...e.attributes].forEach(a=>{const nm=a.name.toLowerCase();if(nm.startsWith('on')||((nm==='href'||nm==='src')&&/^\s*javascript:/i.test(a.value)))e.removeAttribute(a.name);});});
+  return t.innerHTML;
+}
+function dpText(html){const d=document.createElement('div');d.innerHTML=dpClean(html);return d.textContent||'';}
+function renderDiscussStats(){
+  const ns=discussState.notes,set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('stat-dp-total',ns.length);set('stat-dp-high',ns.filter(n=>n.priority==='high').length);set('stat-dp-overdue',ns.filter(dpOverdue).length);
+}
+function addDiscussNote(){
+  dpFlush();
+  const n={id:discussState.nextId++,title:'',memberId:null,priority:'none',due:'',html:'',w:DP_DEF,h:DP_DEF,created:Date.now(),updated:Date.now()};
+  discussState.notes.push(n);save();
+  const s=document.getElementById('dp-search');if(s)s.value='';
+  const f=document.getElementById('dp-filter-member');if(f)f.value='';
+  renderDiscuss();
+  const el=document.querySelector(`.dp-note[data-id="${n.id}"]`);
+  if(el){el.scrollIntoView({block:'nearest',behavior:'smooth'});el.querySelector('.dp-title').focus();}
+}
+function deleteDiscussNote(id){
+  const n=dpNote(id);if(!n)return;
+  showConfirm('🗑','Delete Note',`Delete "${n.title||'this note'}"? This cannot be undone.`,'Delete','var(--red)',()=>{
+    discussState.notes=discussState.notes.filter(x=>x!==n);_dpDirty=false;save();renderDiscuss();
+  });
+}
+function renderDiscuss(){
+  const board=document.getElementById('dp-board');if(!board)return;
+  // filter list keeps its selection across redraws
+  const fsel=document.getElementById('dp-filter-member'),keep=fsel.value;
+  fsel.innerHTML='<option value="">All persons</option><option value="none">Unassigned</option>';
+  state.members.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;fsel.appendChild(o);});
+  fsel.value=[...fsel.options].some(o=>o.value===keep)?keep:'';
+  const q=(document.getElementById('dp-search').value||'').toLowerCase().trim(),who=fsel.value,sort=document.getElementById('dp-sort').value;
+  let list=discussState.notes.filter(n=>{
+    if(who==='none'&&n.memberId)return false;
+    if(who&&who!=='none'&&String(n.memberId)!==who)return false;
+    if(q){const m=getMember(n.memberId);if(!((n.title||'').toLowerCase().includes(q)||dpText(n.html).toLowerCase().includes(q)||(m&&m.name.toLowerCase().includes(q))))return false;}
+    return true;
+  });
+  if(sort==='priority')list=[...list].sort((a,b)=>PRI_ORDER[priOf(a)]-PRI_ORDER[priOf(b)]);
+  else if(sort==='due')list=[...list].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  board.innerHTML='';
+  if(!list.length){
+    const e=document.createElement('div');e.className='dp-empty';
+    e.innerHTML=discussState.notes.length?'No notes match this search or filter.':'<div style="font-size:34px;margin-bottom:8px">🗒️</div>No discussion points yet.<br>Click <b>＋ New Note</b> to add the first one.';
+    board.appendChild(e);
+  }
+  list.forEach(n=>board.appendChild(buildDiscussNote(n)));
+  renderDiscussStats();
+}
+function buildDiscussNote(n){
+  const el=document.createElement('div');el.className='dp-note pri-'+priOf(n);el.dataset.id=n.id;
+  el.style.width=Math.max(DP_MIN_W,Number(n.w)||DP_DEF)+'px';el.style.height=Math.max(DP_MIN_H,Number(n.h)||DP_DEF)+'px';
+  // heading
+  const head=document.createElement('div');head.className='dp-head';
+  const title=document.createElement('input');title.type='text';title.className='dp-title';title.placeholder='Heading';title.value=n.title||'';title.maxLength=120;
+  title.oninput=()=>{n.title=title.value;dpSaveSoon(n);};
+  title.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();body.focus();}};
+  const del=document.createElement('button');del.type='button';del.className='dp-x';del.textContent='✕';del.title='Delete this note';del.onclick=()=>deleteDiscussNote(n.id);
+  head.appendChild(title);head.appendChild(del);
+  // person / priority / due
+  const meta=document.createElement('div');meta.className='dp-meta';
+  const own=document.createElement('select');own.title='Person responsible';
+  own.innerHTML='<option value="">👤 Person responsible</option>';
+  state.members.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;if(String(m.id)===String(n.memberId))o.selected=true;own.appendChild(o);});
+  own.onchange=()=>{n.memberId=parseInt(own.value)||null;dpSaveSoon(n);};
+  const pri=document.createElement('select');pri.title='Priority';pri.innerHTML=PRI_OPTIONS;pri.value=priOf(n);tintPriSelect(pri);
+  pri.addEventListener('change',()=>{n.priority=pri.value;el.className='dp-note pri-'+priOf(n)+(el.classList.contains('editing')?' editing':'');dpSaveSoon(n);});
+  const due=document.createElement('input');due.type='date';due.title='Due date';due.value=n.due||'';
+  const paintDue=()=>due.classList.toggle('overdue',dpOverdue(n));
+  due.onchange=()=>{n.due=due.value||'';paintDue();dpSaveSoon(n);};paintDue();
+  meta.appendChild(own);meta.appendChild(pri);meta.appendChild(due);
+  // formatting bar — appears while the note text is being edited
+  const tools=document.createElement('div');tools.className='dp-tools';
+  const body=document.createElement('div');body.className='dp-body';body.contentEditable='true';body.spellcheck=true;
+  body.dataset.placeholder='Type here…';body.innerHTML=dpClean(n.html);
+  const sync=()=>{n.html=body.innerHTML;dpSaveSoon(n);};
+  const cmd=(c,v)=>{body.focus();document.execCommand(c,false,v===undefined?null:v);sync();};
+  const tbtn=(label,tip,fn,cls)=>{const b=document.createElement('button');b.type='button';b.innerHTML=label;b.title=tip;if(cls)b.className=cls;b.onmousedown=e=>e.preventDefault();b.onclick=fn;tools.appendChild(b);return b;};
+  tbtn('<b>B</b>','Bold (Ctrl+B)',()=>cmd('bold'));
+  tbtn('<i>I</i>','Italic (Ctrl+I)',()=>cmd('italic'));
+  tbtn('<u>U</u>','Underline (Ctrl+U)',()=>cmd('underline'));
+  tbtn('<s>S</s>','Strike through',()=>cmd('strikeThrough'));
+  const size=document.createElement('select');size.title='Font size';
+  size.innerHTML='<option value="">Size</option><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="6">Extra large</option>';
+  // remember the selected text while the size list has the focus
+  let savedRange=null;
+  size.onmousedown=()=>{const s=window.getSelection();savedRange=s.rangeCount&&body.contains(s.anchorNode)?s.getRangeAt(0).cloneRange():null;};
+  size.onchange=()=>{const v=size.value;size.value='';if(!v)return;body.focus();if(savedRange){const s=window.getSelection();s.removeAllRanges();s.addRange(savedRange);}document.execCommand('fontSize',false,v);sync();};
+  tools.appendChild(size);
+  tbtn('☑','Add a check box',()=>{body.focus();dpInsertCheckbox();sync();});
+  tbtn('•','Bullet list',()=>cmd('insertUnorderedList'));
+  tbtn('⌫','Clear formatting of the selected text',()=>cmd('removeFormat'));
+  body.addEventListener('input',sync);
+  body.addEventListener('change',e=>{if(e.target.matches('input.dp-cb')){e.target.toggleAttribute('checked',e.target.checked);sync();}});
+  body.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t);});
+  body.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'||e.shiftKey)return;
+    const li=dpLineInfo(body);if(!li.cb)return;
+    if(!li.text){e.preventDefault();li.cb.remove();sync();return;}   // Enter on an empty check box line ends the list
+    e.preventDefault();document.execCommand('insertParagraph');dpInsertCheckbox();sync();   // otherwise the next line gets its own check box
+  });
+  el.addEventListener('focusin',()=>{el.classList.toggle('editing',body.contains(document.activeElement)||tools.contains(document.activeElement));});
+  el.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(!(body.contains(a)||tools.contains(a)))el.classList.remove('editing');if(!el.contains(a))dpFlush();},0);});
+  el.appendChild(head);el.appendChild(meta);el.appendChild(tools);el.appendChild(body);
+  // remember the size after the corner is dragged
+  if(window.ResizeObserver){
+    let rt=null;
+    new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{
+      if(window.innerWidth<=768||!el.isConnected)return;
+      const w=parseInt(el.style.width),h=parseInt(el.style.height);
+      if(w&&h&&(w!==n.w||h!==n.h)){n.w=w;n.h=h;dpSaveSoon(n);}
+    },250);}).observe(el);
+  }
+  return el;
+}
+function dpInsertCheckbox(){document.execCommand('insertHTML',false,'<input type="checkbox" class="dp-cb">&nbsp;');}
+// the line the cursor is on: its check box (if it starts with one) and its text
+function dpLineInfo(body){
+  const s=window.getSelection();if(!s.rangeCount||!body.contains(s.anchorNode))return{cb:null,text:''};
+  let node=s.anchorNode;if(node===body)return{cb:null,text:''};
+  while(node.parentNode&&node.parentNode!==body)node=node.parentNode;
+  const clean=x=>(x||'').replace(/[ ​\s]/g,'');
+  if(node.nodeType===1&&/^(DIV|P|LI|UL|OL)$/.test(node.tagName)){
+    // inside a list the line is the <li>
+    let line=node;const a=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentNode;const li=a&&a.closest?a.closest('li'):null;if(li&&node.contains(li))line=li;
+    return{cb:line.querySelector('input.dp-cb'),text:clean(line.textContent)};
+  }
+  // text sitting directly in the note: the line runs back to the previous line break
+  let cb=null,text='',x=node;
+  while(x&&!(x.nodeType===1&&/^(BR|DIV|P|UL|OL)$/.test(x.tagName))){if(x.nodeType===1&&x.matches('input.dp-cb'))cb=x;else text=(x.textContent||'')+text;x=x.previousSibling;}
+  x=node.nextSibling;
+  while(x&&!(x.nodeType===1&&/^(BR|DIV|P|UL|OL)$/.test(x.tagName))){if(x.nodeType===1&&x.matches('input.dp-cb'))cb=cb||x;else text+=(x.textContent||'');x=x.nextSibling;}
+  return{cb,text:clean(text)};
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -1956,8 +2175,8 @@ function parseClassicOutlook(text){const lines=text.split('\n');let from='',to='
 // ══════════════════════════════════════════════════════════════
 // EXPORT / IMPORT
 // ══════════════════════════════════════════════════════════════
-function exportData(){const data=JSON.stringify({...state,notes:notesState,exportedAt:new Date().toISOString()},null,2);const blob=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`wdt-backup-${today()}.json`;a.click();showToast('Backup downloaded','success');}
-function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=ev=>{try{const imported=JSON.parse(ev.target.result);if(!imported.tasks||!imported.members)throw new Error('Invalid');let added=0;imported.tasks.forEach(t=>{if(!state.tasks.find(x=>x.id===t.id)){state.tasks.push(t);added++;}});imported.members.forEach(m=>{if(!state.members.find(x=>x.id===m.id))state.members.push(m);});if(imported.nextTaskId>state.nextTaskId)state.nextTaskId=imported.nextTaskId;if(imported.nextMemberId>state.nextMemberId)state.nextMemberId=imported.nextMemberId;if(imported.notes&&imported.notes.notes){imported.notes.notes.forEach(n=>{if(!notesState.notes.find(x=>x.id===n.id))notesState.notes.push(n);});}normalizeState();save();renderAll();const res=document.getElementById('import-result');res.textContent=`✅ Imported ${added} new tasks!`;res.style.display='block';showToast(`${added} tasks imported`,'success');}catch(err){showToast('Import failed: invalid file','warn');}};reader.readAsText(file);e.target.value='';}
+function exportData(){const data=JSON.stringify({...state,notes:notesState,discuss:discussState,exportedAt:new Date().toISOString()},null,2);const blob=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`wdt-backup-${today()}.json`;a.click();showToast('Backup downloaded','success');}
+function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=ev=>{try{const imported=JSON.parse(ev.target.result);if(!imported.tasks||!imported.members)throw new Error('Invalid');let added=0;imported.tasks.forEach(t=>{if(!state.tasks.find(x=>x.id===t.id)){state.tasks.push(t);added++;}});imported.members.forEach(m=>{if(!state.members.find(x=>x.id===m.id))state.members.push(m);});if(imported.nextTaskId>state.nextTaskId)state.nextTaskId=imported.nextTaskId;if(imported.nextMemberId>state.nextMemberId)state.nextMemberId=imported.nextMemberId;if(imported.notes&&imported.notes.notes){imported.notes.notes.forEach(n=>{if(!notesState.notes.find(x=>x.id===n.id))notesState.notes.push(n);});}if(imported.discuss){toArr(imported.discuss.notes).forEach(n=>{if(!discussState.notes.find(x=>x.id===n.id))discussState.notes.push(n);});}normalizeState();save();renderAll();const res=document.getElementById('import-result');res.textContent=`✅ Imported ${added} new tasks!`;res.style.display='block';showToast(`${added} tasks imported`,'success');}catch(err){showToast('Import failed: invalid file','warn');}};reader.readAsText(file);e.target.value='';}
 
 // ══════════════════════════════════════════════════════════════
 // NOTES MODULE — Dashboard, Category Master, Editor, Popup
@@ -2433,8 +2652,10 @@ function normalizeState(){
   state.tasks.forEach(t=>{if(t.checklist!==undefined){t.checklist=toArr(t.checklist);if(!t.checklist.length)delete t.checklist;}});
   state.tasks.forEach(t=>{if(t.parentId!=null){const p=byId[t.parentId];if(!p||p.parentId!=null||p.id===t.id)delete t.parentId;}});
   // these belong in their own stores, not inside the tracker state
-  ['notes','perf','mis','compliance','_updatedAt','exportedAt'].forEach(k=>{delete state[k];});
+  ['notes','discuss','perf','mis','compliance','_updatedAt','exportedAt'].forEach(k=>{delete state[k];});
   notesState.notes=toArr(notesState.notes);notesState.categories=toArr(notesState.categories);
+  discussState.notes=toArr(discussState.notes);
+  discussState.nextId=Math.max(Number(discussState.nextId)||1,maxId(discussState.notes)+1);
   if(!notesState.nextNoteId)notesState.nextNoteId=maxId(notesState.notes)+1;
 }
 function applyCloud(cloud){
@@ -2449,6 +2670,7 @@ function applyCloud(cloud){
     notesState.categories=toArr(cloud.notes.categories);
     if(cloud.notes.nextNoteId!==undefined)notesState.nextNoteId=cloud.notes.nextNoteId;
   }
+  if(cloud.discuss){discussState.notes=toArr(cloud.discuss.notes);if(cloud.discuss.nextId!==undefined)discussState.nextId=cloud.discuss.nextId;}
   // Data of the removed Perf / MIS / Compliance modules is carried through untouched
   if(cloud.perf)legacyState.perf=cloud.perf;
   if(cloud.mis)legacyState.mis=cloud.mis;
@@ -2457,6 +2679,8 @@ function applyCloud(cloud){
   _saveLocal();renderAll();
   if(selectedTaskId)renderViewPane();
   if(currentModule==='notes'&&!noteEditorOpen()){renderNotesCategorySidebar();renderNotesDashboard();}
+  // do not redraw the board under someone who is typing in a note
+  if(currentModule==='discuss'&&!document.getElementById('dp-board').contains(document.activeElement))renderDiscuss();
   const lu=document.getElementById('sync-last-updated');
   if(lu&&cloud._updatedAt)lu.textContent='Last synced: '+new Date(cloud._updatedAt).toLocaleString('en-IN');
 }
@@ -2499,12 +2723,12 @@ function attachFirebaseListener(){
 
 function pushToCloud(){
   // never push blank/default state
-  const isDefault=state.tasks.length===0&&state.members.length<=3&&state.members.every(m=>['Ravi Kumar','Priya Sharma','Arjun Singh'].includes(m.name))&&notesState.notes.length===0;
+  const isDefault=state.tasks.length===0&&state.members.length<=3&&state.members.every(m=>['Ravi Kumar','Priya Sharma','Arjun Singh'].includes(m.name))&&notesState.notes.length===0&&discussState.notes.length===0;
   if(isDefault){showToast('⚠ Nothing to push — data appears empty','warn');return;}
   if(!fbDb||!fbSyncPath){showToast('Set sync password first','warn');return;}
   setSyncStatus('syncing','Pushing…');
   const stamp=Date.now();lastPushStamp=stamp;
-  const payload=JSON.parse(JSON.stringify({...state,notes:notesState,...legacyState,_updatedAt:stamp}));
+  const payload=JSON.parse(JSON.stringify({...state,notes:notesState,discuss:discussState,...legacyState,_updatedAt:stamp}));
   fbDb.ref(fbSyncPath).set(payload).then(()=>{setSyncStatus('synced','Synced');syncEnabled=true;showToast('✅ Pushed to cloud','success');}).catch(err=>{lastPushStamp=0;setSyncStatus('offline','Push failed');showToast('Push failed: '+err.message,'warn');});
 }
 
@@ -2530,6 +2754,7 @@ const _origBuildNotesTable=window._buildNotesTablePatched;
 
 function init(){
   normalizeState();
+  window.addEventListener('beforeunload',dpFlush);
   renderAll();
   initFirebase();
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Service worker not registered:',e));}
